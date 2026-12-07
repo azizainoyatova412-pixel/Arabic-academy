@@ -268,26 +268,4 @@ app.listen(PORT, '0.0.0.0', async () => {
   console.info(
     `[Bot Sync] BOT_SYNC_SECRET ${String(Boolean((process.env.BOT_SYNC_SECRET || '').trim()))}; qiymat logga chiqarilmaydi.`,
   );
-
-  // ============================================================
-  // ANTI-SLEEP AUTO SELF-PING (Render 15 daqiqada uxlab qolmasligi uchun)
-  // ============================================================
-  const PING_INTERVAL_MS = 12 * 60 * 1000; // Har 12 daqiqada ping yuborish
-  const selfUrl = process.env.RENDER_EXTERNAL_URL || process.env.SELF_PING_URL || 'https://arabic-academy.onrender.com';
-
-  if (selfUrl) {
-    const pingTarget = `${selfUrl.replace(/\/$/, '')}/api/health`;
-    console.log(`⏱️ Anti-sleep self-ping sozlandi: ${pingTarget} har 12 daqiqada uyg'otib turiladi.`);
-
-    setInterval(async () => {
-      try {
-        const response = await fetch(pingTarget);
-        if (response.ok) {
-          console.log(`💓 [Anti-Sleep] Self-ping muvaffaqiyatli: ${response.status} (${new Date().toLocaleTimeString()})`);
-        }
-      } catch (err) {
-        console.warn(`⚠️ [Anti-Sleep] Ping urinishida ogohlantirish:`, err.message);
-      }
-    }, PING_INTERVAL_MS);
-  }
 });
